@@ -1,3 +1,11 @@
+export interface Room {
+  id: string;
+  name: string;
+  floor: string;
+  type: "classroom" | "office" | "lab" | "study-room" | "meeting-room" | "other";
+  capacity?: number;
+}
+
 export interface Facility {
   id: string;
   name: string;
@@ -8,6 +16,9 @@ export interface Facility {
   y: number;
   width: number;
   height: number;
+  operatingHours?: string;
+  rooms?: Room[];
+  contactInfo?: string;
 }
 
 export type FacilityCategory =
