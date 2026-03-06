@@ -1,12 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { MapPin, Navigation2, Search, Building2, ArrowRight, ChevronDown } from "lucide-react";
+import { MapPin, Navigation2, Search, Building2, ArrowRight, ChevronDown, LogIn, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import campusHero from "@/assets/campus-hero.jpg";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useAuth } from "@/hooks/useAuth";
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   const features = [
     { icon: Search, title: "Smart Search", desc: "Find any building, room, or facility instantly" },
@@ -17,6 +20,28 @@ const LandingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Top Nav */}
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-primary/80 backdrop-blur-sm flex items-center justify-center">
+            <MapPin className="h-4 w-4 text-primary-foreground" />
+          </div>
+          <span className="font-display font-bold text-sm text-primary-foreground">Maseno Nav</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          {user ? (
+            <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => signOut()}>
+              <LogOut className="h-4 w-4" /> Sign Out
+            </Button>
+          ) : (
+            <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => navigate("/auth")}>
+              <LogIn className="h-4 w-4" /> Sign In
+            </Button>
+          )}
+        </div>
+      </nav>
+
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         {/* Background Image */}
