@@ -1,9 +1,11 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { MapPin, Navigation2, Search, Building2, ArrowRight, ChevronDown } from "lucide-react";
+import { MapPin, Navigation2, Search, Building2, ArrowRight, ChevronDown, LogIn, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import campusHero from "@/assets/campus-hero.jpg";
+import ThemeToggle from "@/components/ThemeToggle";
+import { useAuth } from "@/hooks/useAuth";
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
