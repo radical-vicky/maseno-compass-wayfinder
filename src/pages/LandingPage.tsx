@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 import { useAuth } from "@/hooks/useAuth";
 
 const LandingPage: React.FC = () => {
-  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   const features = [
     { icon: Search, title: "Smart Search", desc: "Find any building, room, or facility instantly" },
