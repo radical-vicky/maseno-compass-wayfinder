@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp } from "lucide-react";
+import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
@@ -9,11 +9,19 @@ import SearchBar from "@/components/SearchBar";
 import CategoryFilter from "@/components/CategoryFilter";
 import FacilityList from "@/components/FacilityList";
 import DirectionsPanel from "@/components/DirectionsPanel";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Facility, FacilityCategory } from "@/types/campus";
-import { facilities, getRoute } from "@/data/campusData";
+import { getRoute } from "@/data/campusData";
+import { useFacilities } from "@/hooks/useFacilities";
+import { useFavorites } from "@/hooks/useFavorites";
+import { useAuth } from "@/hooks/useAuth";
 
 const MapPage = () => {
   const navigate = useNavigate();
+  const { user, signOut } = useAuth();
+  const { data: facilities = [], isLoading } = useFacilities();
+  const { isFavorite, toggleFavorite } = useFavorites();
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<FacilityCategory | null>(null);
   const [selectedFacility, setSelectedFacility] = useState<Facility | null>(null);
@@ -33,7 +41,7 @@ const MapPage = () => {
       const matchCategory = !category || f.category === category;
       return matchSearch && matchCategory;
     });
-  }, [search, category]);
+  }, [search, category, facilities]);
 
   const route = useMemo(() => {
     if (routeFrom && routeTo) return getRoute(routeFrom.id, routeTo.id);
@@ -56,6 +64,17 @@ const MapPage = () => {
     setRouteTo(null);
   }, []);
 
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-background">
+        <div className="text-center">
+          <Loader2 className="h-8 w-8 animate-spin text-primary mx-auto mb-3" />
+          <p className="text-sm text-muted-foreground font-body">Loading campus data...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden bg-background">
       {/* Header */}
@@ -72,9 +91,23 @@ const MapPage = () => {
             <p className="text-[11px] text-muted-foreground font-body">Campus Navigation System</p>
           </div>
         </div>
-        <Button size="sm" variant="ghost" className="lg:hidden" onClick={() => setPanelOpen(!panelOpen)}>
-          {panelOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
+          {user ? (
+            <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => signOut()}>
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign Out</span>
+            </Button>
+          ) : (
+            <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => navigate("/auth")}>
+              <LogIn className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Sign In</span>
+            </Button>
+          )}
+          <Button size="sm" variant="ghost" className="lg:hidden" onClick={() => setPanelOpen(!panelOpen)}>
+            {panelOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
       </header>
 
       <div className="flex flex-1 overflow-hidden relative">
@@ -128,7 +161,14 @@ const MapPage = () => {
                   <h3 className="font-display font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-2">
                     Facilities ({filtered.length})
                   </h3>
-                  <FacilityList facilities={filtered} selectedId={selectedFacility?.id || null} onSelect={handleSelectFacility} onGetDirections={handleGetDirections} />
+                  <FacilityList
+                    facilities={filtered}
+                    selectedId={selectedFacility?.id || null}
+                    onSelect={handleSelectFacility}
+                    onGetDirections={handleGetDirections}
+                    isFavorite={user ? isFavorite : undefined}
+                    onToggleFavorite={user ? toggleFavorite : undefined}
+                  />
                 </div>
               </div>
             </motion.aside>
@@ -138,6 +178,7 @@ const MapPage = () => {
         {/* Map */}
         <main className="flex-1 relative overflow-hidden">
           <CampusMap
+            facilities={facilities}
             selectedFacility={selectedFacility}
             routeFrom={routeFrom}
             routeTo={routeTo}
@@ -161,6 +202,14 @@ const MapPage = () => {
                       <p className="text-xs text-muted-foreground font-body mt-0.5">{selectedFacility.description}</p>
                     </div>
                     <div className="flex items-center gap-1">
+                      {user && (
+                        <Button
+                          size="sm" variant="ghost" className="h-7 w-7 p-0 shrink-0"
+                          onClick={() => toggleFavorite(selectedFacility.id)}
+                        >
+                          <Heart className={`h-4 w-4 ${isFavorite(selectedFacility.id) ? "fill-destructive text-destructive" : "text-muted-foreground"}`} />
+                        </Button>
+                      )}
                       {(selectedFacility.rooms || selectedFacility.operatingHours) && (
                         <Button size="sm" variant="ghost" className="h-7 w-7 p-0 shrink-0" onClick={() => setDetailExpanded(!detailExpanded)}>
                           {detailExpanded ? <ChevronDown className="h-4 w-4" /> : <ChevronUp className="h-4 w-4" />}
@@ -172,7 +221,6 @@ const MapPage = () => {
                     </div>
                   </div>
 
-                  {/* Quick info */}
                   <div className="flex flex-wrap gap-3 mt-2">
                     {selectedFacility.operatingHours && (
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
@@ -201,7 +249,6 @@ const MapPage = () => {
                   </Button>
                 </div>
 
-                {/* Expanded rooms */}
                 <AnimatePresence>
                   {detailExpanded && selectedFacility.rooms && (
                     <motion.div
@@ -211,9 +258,7 @@ const MapPage = () => {
                       className="overflow-hidden border-t border-border"
                     >
                       <div className="p-4 pt-3 space-y-1.5 max-h-48 overflow-y-auto scrollbar-thin">
-                        <p className="text-[11px] font-display font-semibold text-muted-foreground uppercase tracking-wider">
-                          Rooms & Spaces
-                        </p>
+                        <p className="text-[11px] font-display font-semibold text-muted-foreground uppercase tracking-wider">Rooms & Spaces</p>
                         {selectedFacility.rooms.map((room) => (
                           <div key={room.id} className="flex items-center justify-between py-1.5 px-2 rounded bg-muted/50 text-xs font-body">
                             <div>

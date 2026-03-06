@@ -1,10 +1,10 @@
 import React, { useState, useCallback, useRef } from "react";
 import { Facility, CATEGORY_COLORS } from "@/types/campus";
-import { facilities } from "@/data/campusData";
 import { ZoomIn, ZoomOut, Maximize } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface CampusMapProps {
+  facilities: Facility[];
   selectedFacility: Facility | null;
   routeFrom: Facility | null;
   routeTo: Facility | null;
@@ -17,6 +17,7 @@ const MAX_ZOOM = 3;
 const ZOOM_STEP = 0.3;
 
 const CampusMap: React.FC<CampusMapProps> = ({
+  facilities,
   selectedFacility,
   routeFrom,
   routeTo,
@@ -28,7 +29,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [isPanning, setIsPanning] = useState(false);
   const lastPointer = useRef({ x: 0, y: 0 });
-  const containerRef = useRef<HTMLDivElement>(null);
 
   const getOpacity = useCallback(
     (f: Facility) => {
@@ -70,7 +70,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
     setIsPanning(false);
   }, []);
 
-  // Route path
   const routePath =
     routeFrom && routeTo
       ? `M ${routeFrom.x + routeFrom.width / 2} ${routeFrom.y + routeFrom.height / 2} 
@@ -81,7 +80,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
 
   return (
     <div
-      ref={containerRef}
       className="w-full h-full relative bg-map-bg map-grid overflow-hidden"
       onWheel={handleWheel}
       onPointerDown={handlePointerDown}
@@ -90,20 +88,12 @@ const CampusMap: React.FC<CampusMapProps> = ({
       onPointerCancel={handlePointerUp}
       style={{ cursor: isPanning ? "grabbing" : "grab", touchAction: "none" }}
     >
-      {/* Zoom Controls */}
       <div className="absolute top-4 right-4 z-20 flex flex-col gap-1">
-        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleZoomIn} title="Zoom in">
-          <ZoomIn className="h-4 w-4" />
-        </Button>
-        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleZoomOut} title="Zoom out">
-          <ZoomOut className="h-4 w-4" />
-        </Button>
-        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleReset} title="Reset view">
-          <Maximize className="h-4 w-4" />
-        </Button>
+        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleZoomIn}><ZoomIn className="h-4 w-4" /></Button>
+        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleZoomOut}><ZoomOut className="h-4 w-4" /></Button>
+        <Button size="sm" variant="secondary" className="h-9 w-9 p-0 shadow-card" onClick={handleReset}><Maximize className="h-4 w-4" /></Button>
       </div>
 
-      {/* Zoom level indicator */}
       <div className="absolute bottom-4 right-4 z-20 px-2 py-1 rounded bg-card/80 backdrop-blur-sm border border-border text-xs font-body text-muted-foreground">
         {Math.round(zoom * 100)}%
       </div>
@@ -117,19 +107,16 @@ const CampusMap: React.FC<CampusMapProps> = ({
           transition: isPanning ? "none" : "transform 0.2s ease-out",
         }}
       >
-        {/* Roads */}
         <line x1="50" y1="400" x2="750" y2="400" stroke="hsl(var(--map-road))" strokeWidth="8" strokeLinecap="round" />
         <line x1="200" y1="100" x2="200" y2="480" stroke="hsl(var(--map-road))" strokeWidth="6" strokeLinecap="round" />
         <line x1="450" y1="100" x2="450" y2="480" stroke="hsl(var(--map-road))" strokeWidth="6" strokeLinecap="round" />
         <line x1="100" y1="250" x2="700" y2="250" stroke="hsl(var(--map-road))" strokeWidth="6" strokeLinecap="round" />
         <line x1="680" y1="130" x2="680" y2="450" stroke="hsl(var(--map-road))" strokeWidth="5" strokeLinecap="round" />
 
-        {/* Green areas */}
         <rect x="100" y="100" rx="8" ry="8" width="30" height="30" fill="hsl(var(--map-grass))" />
         <rect x="700" y="250" rx="8" ry="8" width="25" height="25" fill="hsl(var(--map-grass))" />
         <circle cx="400" cy="480" r="12" fill="hsl(var(--map-grass))" />
 
-        {/* Route path */}
         {routePath && (
           <>
             <path d={routePath} fill="none" stroke="hsl(var(--campus-gold))" strokeWidth="4" strokeDasharray="8 4" strokeLinecap="round" opacity={0.9} />
@@ -139,7 +126,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
           </>
         )}
 
-        {/* Buildings */}
         {facilities.map((f) => {
           const active = isActive(f);
           const hovered = hoveredId === f.id;
@@ -191,7 +177,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
           );
         })}
 
-        {/* Compass */}
         <g transform="translate(770, 40)">
           <circle r="18" fill="hsl(var(--card))" stroke="hsl(var(--border))" strokeWidth="1" />
           <text textAnchor="middle" y="-4" fontSize="10" fontWeight="700" fill="hsl(var(--primary))" fontFamily="var(--font-display)">N</text>
@@ -199,7 +184,6 @@ const CampusMap: React.FC<CampusMapProps> = ({
           <text textAnchor="middle" y="10" fontSize="6" fill="hsl(var(--muted-foreground))" fontFamily="var(--font-body)">S</text>
         </g>
 
-        {/* Title */}
         <text x="410" y="30" textAnchor="middle" fontSize="14" fontWeight="800" fill="hsl(var(--primary))" fontFamily="var(--font-display)">
           MASENO UNIVERSITY CAMPUS
         </text>
