@@ -14,7 +14,89 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      facilities: {
+        Row: {
+          category: Database["public"]["Enums"]["facility_category"]
+          contact_info: string | null
+          created_at: string
+          description: string
+          height: number
+          id: string
+          name: string
+          operating_hours: string | null
+          updated_at: string
+          width: number
+          x: number
+          y: number
+        }
+        Insert: {
+          category: Database["public"]["Enums"]["facility_category"]
+          contact_info?: string | null
+          created_at?: string
+          description: string
+          height: number
+          id: string
+          name: string
+          operating_hours?: string | null
+          updated_at?: string
+          width: number
+          x: number
+          y: number
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["facility_category"]
+          contact_info?: string | null
+          created_at?: string
+          description?: string
+          height?: number
+          id?: string
+          name?: string
+          operating_hours?: string | null
+          updated_at?: string
+          width?: number
+          x?: number
+          y?: number
+        }
+        Relationships: []
+      }
+      rooms: {
+        Row: {
+          capacity: number | null
+          created_at: string
+          facility_id: string
+          floor: string
+          id: string
+          name: string
+          type: Database["public"]["Enums"]["room_type"]
+        }
+        Insert: {
+          capacity?: number | null
+          created_at?: string
+          facility_id: string
+          floor: string
+          id: string
+          name: string
+          type?: Database["public"]["Enums"]["room_type"]
+        }
+        Update: {
+          capacity?: number | null
+          created_at?: string
+          facility_id?: string
+          floor?: string
+          id?: string
+          name?: string
+          type?: Database["public"]["Enums"]["room_type"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rooms_facility_id_fkey"
+            columns: ["facility_id"]
+            isOneToOne: false
+            referencedRelation: "facilities"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +105,24 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      facility_category:
+        | "lecture-hall"
+        | "office"
+        | "laboratory"
+        | "library"
+        | "hostel"
+        | "cafeteria"
+        | "recreation"
+        | "admin"
+        | "gate"
+        | "parking"
+      room_type:
+        | "classroom"
+        | "office"
+        | "lab"
+        | "study-room"
+        | "meeting-room"
+        | "other"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +249,27 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      facility_category: [
+        "lecture-hall",
+        "office",
+        "laboratory",
+        "library",
+        "hostel",
+        "cafeteria",
+        "recreation",
+        "admin",
+        "gate",
+        "parking",
+      ],
+      room_type: [
+        "classroom",
+        "office",
+        "lab",
+        "study-room",
+        "meeting-room",
+        "other",
+      ],
+    },
   },
 } as const
