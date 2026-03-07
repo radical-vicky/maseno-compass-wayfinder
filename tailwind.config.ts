@@ -62,8 +62,8 @@ export default {
           ring: "hsl(var(--sidebar-ring))",
         },
         campus: {
-          green: "hsl(var(--campus-green))",
-          "green-light": "hsl(var(--campus-green-light))",
+          teal: "hsl(var(--campus-teal))",
+          "teal-light": "hsl(var(--campus-teal-light))",
           gold: "hsl(var(--campus-gold))",
           "gold-light": "hsl(var(--campus-gold-light))",
           earth: "hsl(var(--campus-earth))",

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2 } from "lucide-react";
+import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
@@ -20,7 +20,7 @@ const MapPage = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
   const { data: facilities = [], isLoading } = useFacilities();
-  const { isFavorite, toggleFavorite } = useFavorites();
+  const { isFavorite, toggleFavorite, favorites } = useFavorites();
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<FacilityCategory | null>(null);
@@ -30,6 +30,7 @@ const MapPage = () => {
   const [showDirections, setShowDirections] = useState(false);
   const [panelOpen, setPanelOpen] = useState(true);
   const [detailExpanded, setDetailExpanded] = useState(false);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
 
   const filtered = useMemo(() => {
     return facilities.filter((f) => {
@@ -39,9 +40,10 @@ const MapPage = () => {
         f.description.toLowerCase().includes(search.toLowerCase()) ||
         f.rooms?.some(r => r.name.toLowerCase().includes(search.toLowerCase()));
       const matchCategory = !category || f.category === category;
-      return matchSearch && matchCategory;
+      const matchFavorites = !showFavoritesOnly || isFavorite(f.id);
+      return matchSearch && matchCategory && matchFavorites;
     });
-  }, [search, category, facilities]);
+  }, [search, category, facilities, showFavoritesOnly, isFavorite]);
 
   const route = useMemo(() => {
     if (routeFrom && routeTo) return getRoute(routeFrom.id, routeTo.id);
@@ -123,6 +125,19 @@ const MapPage = () => {
             >
               <div className="p-4 space-y-4 overflow-y-auto flex-1 scrollbar-thin">
                 <SearchBar value={search} onChange={setSearch} />
+
+                {/* Favorites filter */}
+                {user && favorites.length > 0 && (
+                  <Button
+                    variant={showFavoritesOnly ? "default" : "outline"}
+                    size="sm"
+                    className="w-full gap-2 text-xs"
+                    onClick={() => setShowFavoritesOnly(!showFavoritesOnly)}
+                  >
+                    <Star className={`h-3.5 w-3.5 ${showFavoritesOnly ? "fill-current" : ""}`} />
+                    {showFavoritesOnly ? "Show All Facilities" : `My Favorites (${favorites.length})`}
+                  </Button>
+                )}
 
                 <div>
                   <h3 className="font-display font-semibold text-xs text-muted-foreground uppercase tracking-wider mb-2">Categories</h3>

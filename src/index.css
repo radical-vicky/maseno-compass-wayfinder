@@ -6,88 +6,88 @@
 
 @layer base {
   :root {
-    --background: 150 10% 97%;
-    --foreground: 160 30% 10%;
+    --background: 0 0% 98%;
+    --foreground: 200 25% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 160 30% 10%;
+    --card-foreground: 200 25% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 160 30% 10%;
+    --popover-foreground: 200 25% 10%;
 
-    --primary: 152 55% 28%;
-    --primary-foreground: 48 100% 96%;
+    --primary: 187 80% 38%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 48 85% 55%;
-    --secondary-foreground: 160 30% 10%;
+    --secondary: 40 90% 55%;
+    --secondary-foreground: 200 25% 10%;
 
-    --muted: 150 15% 92%;
-    --muted-foreground: 160 10% 45%;
+    --muted: 200 15% 93%;
+    --muted-foreground: 200 10% 45%;
 
-    --accent: 48 85% 55%;
-    --accent-foreground: 160 30% 10%;
+    --accent: 40 90% 55%;
+    --accent-foreground: 200 25% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 150 15% 88%;
-    --input: 150 15% 88%;
-    --ring: 152 55% 28%;
+    --border: 200 15% 88%;
+    --input: 200 15% 88%;
+    --ring: 187 80% 38%;
 
     --radius: 0.75rem;
 
     --sidebar-background: 0 0% 100%;
-    --sidebar-foreground: 160 30% 10%;
-    --sidebar-primary: 152 55% 28%;
-    --sidebar-primary-foreground: 48 100% 96%;
-    --sidebar-accent: 150 20% 95%;
-    --sidebar-accent-foreground: 160 30% 10%;
-    --sidebar-border: 150 15% 88%;
-    --sidebar-ring: 152 55% 28%;
+    --sidebar-foreground: 200 25% 10%;
+    --sidebar-primary: 187 80% 38%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 200 20% 95%;
+    --sidebar-accent-foreground: 200 25% 10%;
+    --sidebar-border: 200 15% 88%;
+    --sidebar-ring: 187 80% 38%;
 
     /* Custom tokens */
-    --campus-green: 152 55% 28%;
-    --campus-green-light: 152 40% 45%;
-    --campus-gold: 48 85% 55%;
-    --campus-gold-light: 48 80% 70%;
+    --campus-teal: 187 80% 38%;
+    --campus-teal-light: 187 60% 50%;
+    --campus-gold: 40 90% 55%;
+    --campus-gold-light: 40 80% 70%;
     --campus-earth: 30 20% 40%;
     --campus-sky: 200 60% 50%;
-    --campus-surface: 150 10% 97%;
-    --map-bg: 140 15% 94%;
-    --map-building: 152 20% 82%;
-    --map-building-active: 152 55% 28%;
-    --map-path: 152 30% 60%;
+    --campus-surface: 0 0% 98%;
+    --map-bg: 195 15% 95%;
+    --map-building: 195 15% 85%;
+    --map-building-active: 187 80% 38%;
+    --map-path: 187 50% 55%;
     --map-road: 0 0% 85%;
     --map-grass: 130 30% 88%;
 
     --font-display: 'Plus Jakarta Sans', sans-serif;
     --font-body: 'DM Sans', sans-serif;
 
-    --shadow-card: 0 2px 12px -2px hsl(152 20% 20% / 0.08);
-    --shadow-elevated: 0 8px 30px -4px hsl(152 20% 20% / 0.12);
-    --shadow-glow: 0 0 20px hsl(48 85% 55% / 0.3);
+    --shadow-card: 0 2px 12px -2px hsl(200 20% 20% / 0.08);
+    --shadow-elevated: 0 8px 30px -4px hsl(200 20% 20% / 0.12);
+    --shadow-glow: 0 0 20px hsl(40 90% 55% / 0.3);
   }
 
   .dark {
-    --background: 160 20% 6%;
-    --foreground: 150 10% 95%;
-    --card: 160 20% 9%;
-    --card-foreground: 150 10% 95%;
-    --popover: 160 20% 9%;
-    --popover-foreground: 150 10% 95%;
-    --primary: 152 50% 40%;
-    --primary-foreground: 160 20% 6%;
-    --secondary: 48 70% 50%;
-    --secondary-foreground: 160 20% 6%;
-    --muted: 160 15% 14%;
-    --muted-foreground: 150 10% 60%;
-    --accent: 48 70% 50%;
-    --accent-foreground: 160 20% 6%;
+    --background: 200 20% 6%;
+    --foreground: 195 10% 95%;
+    --card: 200 20% 9%;
+    --card-foreground: 195 10% 95%;
+    --popover: 200 20% 9%;
+    --popover-foreground: 195 10% 95%;
+    --primary: 187 70% 45%;
+    --primary-foreground: 200 20% 6%;
+    --secondary: 40 75% 50%;
+    --secondary-foreground: 200 20% 6%;
+    --muted: 200 15% 14%;
+    --muted-foreground: 195 10% 60%;
+    --accent: 40 75% 50%;
+    --accent-foreground: 200 20% 6%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 160 15% 16%;
-    --input: 160 15% 16%;
-    --ring: 152 50% 40%;
+    --border: 200 15% 16%;
+    --input: 200 15% 16%;
+    --ring: 187 70% 45%;
   }
 }
 

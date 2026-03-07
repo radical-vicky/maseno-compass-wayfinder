@@ -60,10 +60,10 @@ export const CATEGORY_LABELS: Record<FacilityCategory, string> = {
 };
 
 export const CATEGORY_COLORS: Record<FacilityCategory, string> = {
-  "lecture-hall": "hsl(152, 55%, 28%)",
+  "lecture-hall": "hsl(187, 80%, 38%)",
   office: "hsl(200, 60%, 50%)",
   laboratory: "hsl(280, 50%, 55%)",
-  library: "hsl(48, 85%, 55%)",
+  library: "hsl(40, 90%, 55%)",
   hostel: "hsl(20, 70%, 55%)",
   cafeteria: "hsl(340, 60%, 55%)",
   recreation: "hsl(100, 45%, 45%)",
