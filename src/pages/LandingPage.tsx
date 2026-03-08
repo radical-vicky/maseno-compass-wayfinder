@@ -179,6 +179,9 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
+      {/* Campus Events */}
+      <CampusEventsSection />
+
       {/* CTA Section */}
       <section className="py-20 px-6 bg-background">
         <div className="max-w-2xl mx-auto text-center">
