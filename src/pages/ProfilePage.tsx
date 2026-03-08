@@ -93,7 +93,7 @@ const ProfilePage: React.FC = () => {
     setUploading(false);
   };
 
-
+  const favoriteFacilities = facilities.filter((f) =>
     favorites.some((fav) => fav === f.id)
   );
 
