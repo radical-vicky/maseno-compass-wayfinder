@@ -86,6 +86,7 @@ const FacilityList: React.FC<FacilityListProps> = ({ facilities, selectedId, onS
                     <Navigation className="h-3.5 w-3.5" />
                   </Button>
                 </div>
+                </div>
               </div>
             </div>
 
