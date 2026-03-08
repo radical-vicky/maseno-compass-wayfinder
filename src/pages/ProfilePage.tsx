@@ -69,16 +69,16 @@ const ProfilePage: React.FC = () => {
 
   if (authLoading || loadingProfile) {
     return (
-      <div className="flex items-center justify-center h-screen bg-background">
+      <div className="flex items-center justify-center h-[100dvh] bg-background">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="flex items-center justify-between px-4 h-14 border-b border-border bg-card">
-        <div className="flex items-center gap-3">
+    <div className="min-h-[100dvh] bg-background">
+      <header className="flex items-center justify-between px-3 sm:px-4 h-12 sm:h-14 border-b border-border bg-card sticky top-0 z-10">
+        <div className="flex items-center gap-2 sm:gap-3">
           <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate(-1)}>
             <ArrowLeft className="h-4 w-4" />
           </Button>
@@ -87,63 +87,62 @@ const ProfilePage: React.FC = () => {
         <ThemeToggle />
       </header>
 
-      <div className="max-w-lg mx-auto p-6 space-y-8">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-card border border-border rounded-xl p-6 shadow-card">
-          <div className="flex items-center gap-4 mb-6">
-            <Avatar className="h-16 w-16">
+      <div className="max-w-lg mx-auto p-4 sm:p-6 space-y-6 sm:space-y-8">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-card border border-border rounded-xl p-4 sm:p-6 shadow-card">
+          <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
+            <Avatar className="h-12 w-12 sm:h-16 sm:w-16 shrink-0">
               <AvatarImage src={avatarUrl} />
-              <AvatarFallback className="bg-primary text-primary-foreground font-display font-bold text-lg">
+              <AvatarFallback className="bg-primary text-primary-foreground font-display font-bold text-base sm:text-lg">
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div>
-              <h2 className="font-display font-bold text-lg text-foreground">{displayName || "User"}</h2>
-              <p className="text-sm text-muted-foreground font-body">{user?.email}</p>
+            <div className="min-w-0">
+              <h2 className="font-display font-bold text-base sm:text-lg text-foreground truncate">{displayName || "User"}</h2>
+              <p className="text-xs sm:text-sm text-muted-foreground font-body truncate">{user?.email}</p>
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <div>
-              <label className="text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Display Name</label>
+              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Display Name</label>
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Your name" className="pl-10 h-11 font-body" />
+                <Input value={displayName} onChange={(e) => setDisplayName(e.target.value)} placeholder="Your name" className="pl-10 h-10 sm:h-11 font-body text-sm" />
               </div>
             </div>
             <div>
-              <label className="text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1.5 block">Avatar URL</label>
+              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Avatar URL</label>
               <div className="relative">
                 <Camera className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input value={avatarUrl} onChange={(e) => setAvatarUrl(e.target.value)} placeholder="https://..." className="pl-10 h-11 font-body" />
+                <Input value={avatarUrl} onChange={(e) => setAvatarUrl(e.target.value)} placeholder="https://..." className="pl-10 h-10 sm:h-11 font-body text-sm" />
               </div>
             </div>
-            <Button onClick={handleSave} className="w-full h-11 gap-2" disabled={saving}>
+            <Button onClick={handleSave} className="w-full h-10 sm:h-11 gap-2 text-sm" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               Save Changes
             </Button>
           </div>
         </motion.div>
 
-        {/* Favorite Facilities */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-card border border-border rounded-xl p-6 shadow-card">
-          <h3 className="font-display font-bold text-foreground mb-4 flex items-center gap-2">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-card border border-border rounded-xl p-4 sm:p-6 shadow-card">
+          <h3 className="font-display font-bold text-sm sm:text-base text-foreground mb-3 sm:mb-4 flex items-center gap-2">
             <Heart className="h-4 w-4 text-destructive" />
             Saved Favorites ({favoriteFacilities.length})
           </h3>
           {favoriteFacilities.length === 0 ? (
-            <p className="text-sm text-muted-foreground font-body">No favorites yet. Open the map and heart a building to save it here.</p>
+            <p className="text-xs sm:text-sm text-muted-foreground font-body">No favorites yet. Open the map and heart a building to save it here.</p>
           ) : (
             <div className="space-y-2">
               {favoriteFacilities.map((f) => (
                 <div
                   key={f.id}
-                  className="flex items-center gap-3 p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer"
+                  className="flex items-center gap-3 p-2.5 sm:p-3 rounded-lg bg-muted/50 hover:bg-muted transition-colors cursor-pointer"
                   onClick={() => navigate("/map")}
                 >
                   <MapPin className="h-4 w-4 text-primary shrink-0" />
-                  <div>
-                    <p className="text-sm font-display font-semibold text-foreground">{f.name}</p>
-                    <p className="text-xs text-muted-foreground font-body">{f.description}</p>
+                  <div className="min-w-0">
+                    <p className="text-xs sm:text-sm font-display font-semibold text-foreground truncate">{f.name}</p>
+                    <p className="text-[11px] sm:text-xs text-muted-foreground font-body truncate">{f.description}</p>
                   </div>
                 </div>
               ))}
@@ -151,8 +150,8 @@ const ProfilePage: React.FC = () => {
           )}
         </motion.div>
 
-        <div className="text-center">
-          <Button variant="outline" className="gap-2 text-destructive border-destructive/30 hover:bg-destructive/10" onClick={() => { signOut(); navigate("/"); }}>
+        <div className="text-center pb-4">
+          <Button variant="outline" size="sm" className="gap-2 text-destructive border-destructive/30 hover:bg-destructive/10 text-xs sm:text-sm" onClick={() => { signOut(); navigate("/"); }}>
             Sign Out
           </Button>
         </div>
