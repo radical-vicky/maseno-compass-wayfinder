@@ -21,6 +21,7 @@ import AnnouncementBanner from "@/components/AnnouncementBanner";
 const MapPage = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
+  const { isAdmin } = useIsAdmin();
   const { data: facilities = [], isLoading } = useFacilities();
   const { isFavorite, toggleFavorite, favorites } = useFavorites();
 
