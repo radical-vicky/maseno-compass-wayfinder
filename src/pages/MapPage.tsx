@@ -96,10 +96,15 @@ const MapPage = () => {
         <div className="flex items-center gap-1">
           <ThemeToggle />
           {user ? (
-            <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => signOut()}>
-              <LogOut className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Sign Out</span>
-            </Button>
+            <div className="flex items-center gap-1">
+              <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/profile")}>
+                <User className="h-3.5 w-3.5" />
+              </Button>
+              <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => signOut()}>
+                <LogOut className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Sign Out</span>
+              </Button>
+            </div>
           ) : (
             <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => navigate("/auth")}>
               <LogIn className="h-3.5 w-3.5" />
