@@ -125,6 +125,8 @@ const MapPage = () => {
         </div>
       </header>
 
+      <AnnouncementBanner />
+
       <div className="flex flex-1 overflow-hidden relative">
         {/* Side Panel */}
         <AnimatePresence>
