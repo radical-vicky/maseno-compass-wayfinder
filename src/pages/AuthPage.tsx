@@ -34,11 +34,15 @@ const AuthPage: React.FC = () => {
     e.preventDefault();
     setLoading(true);
     const { supabase } = await import("@/integrations/supabase/client");
-    const { error } = await supabase.auth.resetPasswordForEmail(email);
+    const { error } = await supabase.auth.signInWithOtp({ email });
     if (error) {
-      toast.error(error.message);
+      if (error.message?.toLowerCase().includes("rate") || error.status === 429) {
+        toast.error("Too many requests. Please wait 60 seconds before trying again.");
+      } else {
+        toast.error(error.message);
+      }
     } else {
-      toast.success("Check your email for a 6-digit code.");
+      toast.success("Check your email for a 6-digit verification code.");
       setResetStep("code");
     }
     setLoading(false);
@@ -55,7 +59,7 @@ const AuthPage: React.FC = () => {
     const { error } = await supabase.auth.verifyOtp({
       email,
       token: otpCode,
-      type: "recovery",
+      type: "email",
     });
     if (error) {
       toast.error(error.message);
