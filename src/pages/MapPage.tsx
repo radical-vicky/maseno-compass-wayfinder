@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2, Star, User } from "lucide-react";
+import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2, Star, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
