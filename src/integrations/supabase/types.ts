@@ -85,6 +85,7 @@ export type Database = {
           description: string
           height: number
           id: string
+          image_url: string | null
           name: string
           operating_hours: string | null
           updated_at: string
@@ -99,6 +100,7 @@ export type Database = {
           description: string
           height: number
           id: string
+          image_url?: string | null
           name: string
           operating_hours?: string | null
           updated_at?: string
@@ -113,6 +115,7 @@ export type Database = {
           description?: string
           height?: number
           id?: string
+          image_url?: string | null
           name?: string
           operating_hours?: string | null
           updated_at?: string
