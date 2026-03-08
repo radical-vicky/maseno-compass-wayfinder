@@ -19,6 +19,7 @@ export interface Facility {
   operatingHours?: string;
   rooms?: Room[];
   contactInfo?: string;
+  imageUrl?: string;
 }
 
 export type FacilityCategory =
