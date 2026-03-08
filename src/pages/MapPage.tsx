@@ -15,10 +15,13 @@ import { getRoute } from "@/data/campusData";
 import { useFacilities } from "@/hooks/useFacilities";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
+import AnnouncementBanner from "@/components/AnnouncementBanner";
 
 const MapPage = () => {
   const navigate = useNavigate();
   const { user, signOut } = useAuth();
+  const { isAdmin } = useIsAdmin();
   const { data: facilities = [], isLoading } = useFacilities();
   const { isFavorite, toggleFavorite, favorites } = useFavorites();
 
@@ -100,6 +103,11 @@ const MapPage = () => {
               <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/profile")}>
                 <User className="h-3.5 w-3.5" />
               </Button>
+              {isAdmin && (
+                <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => navigate("/admin")}>
+                  <span className="hidden sm:inline">Admin</span>
+                </Button>
+              )}
               <Button size="sm" variant="ghost" className="h-8 gap-1.5 text-xs" onClick={() => signOut()}>
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sign Out</span>
@@ -116,6 +124,8 @@ const MapPage = () => {
           </Button>
         </div>
       </header>
+
+      <AnnouncementBanner />
 
       <div className="flex flex-1 overflow-hidden relative">
         {/* Side Panel */}
