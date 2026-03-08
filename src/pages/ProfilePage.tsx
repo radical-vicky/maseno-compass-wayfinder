@@ -61,7 +61,39 @@ const ProfilePage: React.FC = () => {
     setSaving(false);
   };
 
-  const favoriteFacilities = facilities.filter((f) =>
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image file");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image must be less than 2MB");
+      return;
+    }
+    setUploading(true);
+    const ext = file.name.split(".").pop();
+    const filePath = `${user.id}/avatar.${ext}`;
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, { upsert: true });
+    if (uploadError) {
+      toast.error("Upload failed: " + uploadError.message);
+      setUploading(false);
+      return;
+    }
+    const { data: { publicUrl } } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+    const url = publicUrl + "?t=" + Date.now();
+    setAvatarUrl(url);
+    await supabase.from("profiles").update({ avatar_url: url }).eq("user_id", user.id);
+    toast.success("Avatar updated!");
+    setUploading(false);
+  };
+
+
     favorites.some((fav) => fav === f.id)
   );
 
