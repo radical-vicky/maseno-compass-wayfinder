@@ -7,6 +7,7 @@ import campusHero from "@/assets/campus-hero.jpg";
 import ThemeToggle from "@/components/ThemeToggle";
 import CampusEventsSection from "@/components/CampusEventsSection";
 import { useAuth } from "@/hooks/useAuth";
+import UserAvatar from "@/components/UserAvatar";
 
 const LandingPage: React.FC = () => {
   const navigate = useNavigate();
