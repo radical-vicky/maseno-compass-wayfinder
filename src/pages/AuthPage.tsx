@@ -15,6 +15,7 @@ const AuthPage: React.FC = () => {
   const [isForgotPassword, setIsForgotPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [displayName, setDisplayName] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -45,11 +46,17 @@ const AuthPage: React.FC = () => {
     setLoading(true);
 
     if (isSignUp) {
+      if (password !== confirmPassword) {
+        toast.error("Passwords do not match");
+        setLoading(false);
+        return;
+      }
       const { error } = await signUp(email, password, displayName);
       if (error) {
         toast.error(error.message);
       } else {
-        toast.success("Account created! Check your email for verification.");
+        toast.success("Account created! You can now sign in.");
+        navigate("/map");
       }
     } else {
       const { error } = await signIn(email, password);
@@ -142,6 +149,12 @@ const AuthPage: React.FC = () => {
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required minLength={6} className="pl-10 h-11 font-body" />
           </div>
+          {isSignUp && (
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm password" required minLength={6} className="pl-10 h-11 font-body" />
+            </div>
+          )}
 
           {!isSignUp && (
             <div className="text-right">
