@@ -59,7 +59,7 @@ const AuthPage: React.FC = () => {
     const { error } = await supabase.auth.verifyOtp({
       email,
       token: otpCode,
-      type: "recovery",
+      type: "email",
     });
     if (error) {
       toast.error(error.message);
