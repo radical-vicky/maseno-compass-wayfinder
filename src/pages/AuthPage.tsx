@@ -13,6 +13,10 @@ const AuthPage: React.FC = () => {
   const { signIn, signUp } = useAuth();
   const [isSignUp, setIsSignUp] = useState(false);
   const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [resetStep, setResetStep] = useState<"email" | "code">("email");
+  const [otpCode, setOtpCode] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -26,17 +30,44 @@ const AuthPage: React.FC = () => {
     if (error) toast.error("Google sign-in failed");
   };
 
-  const handleForgotPassword = async (e: React.FormEvent) => {
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     const { supabase } = await import("@/integrations/supabase/client");
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
     if (error) {
       toast.error(error.message);
     } else {
-      toast.success("Check your email for a password reset link.");
+      toast.success("Check your email for a 6-digit code.");
+      setResetStep("code");
+    }
+    setLoading(false);
+  };
+
+  const handleVerifyOtpAndReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword !== confirmNewPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+    setLoading(true);
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: otpCode,
+      type: "recovery",
+    });
+    if (error) {
+      toast.error(error.message);
+      setLoading(false);
+      return;
+    }
+    const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+    if (updateError) {
+      toast.error(updateError.message);
+    } else {
+      toast.success("Password updated! You are now signed in.");
+      navigate("/map");
     }
     setLoading(false);
   };
@@ -79,23 +110,52 @@ const AuthPage: React.FC = () => {
               <MapPin className="h-7 w-7 text-primary-foreground" />
             </div>
             <h1 className="font-display font-bold text-2xl text-foreground">Reset Password</h1>
-            <p className="text-sm text-muted-foreground font-body mt-1">Enter your email to receive a reset link</p>
+            <p className="text-sm text-muted-foreground font-body mt-1">
+              {resetStep === "email" ? "Enter your email to receive a verification code" : "Enter the 6-digit code and your new password"}
+            </p>
           </div>
-          <form onSubmit={handleForgotPassword} className="bg-card border border-border rounded-xl p-6 shadow-elevated space-y-4">
-            <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" required className="pl-10 h-11 font-body" />
-            </div>
-            <Button type="submit" className="w-full h-11 gap-2 bg-primary text-primary-foreground" disabled={loading}>
-              {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-              Send Reset Link
-            </Button>
-            <div className="text-center">
-              <button type="button" className="text-sm text-primary font-body hover:underline" onClick={() => setIsForgotPassword(false)}>
-                Back to Sign In
-              </button>
-            </div>
-          </form>
+
+          {resetStep === "email" ? (
+            <form onSubmit={handleSendOtp} className="bg-card border border-border rounded-xl p-6 shadow-elevated space-y-4">
+              <div className="relative">
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email address" required className="pl-10 h-11 font-body" />
+              </div>
+              <Button type="submit" className="w-full h-11 gap-2 bg-primary text-primary-foreground" disabled={loading}>
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                Send Verification Code
+              </Button>
+              <div className="text-center">
+                <button type="button" className="text-sm text-primary font-body hover:underline" onClick={() => { setIsForgotPassword(false); setResetStep("email"); }}>
+                  Back to Sign In
+                </button>
+              </div>
+            </form>
+          ) : (
+            <form onSubmit={handleVerifyOtpAndReset} className="bg-card border border-border rounded-xl p-6 shadow-elevated space-y-4">
+              <div>
+                <label className="text-sm font-body text-muted-foreground mb-1 block">Verification Code</label>
+                <Input value={otpCode} onChange={(e) => setOtpCode(e.target.value)} placeholder="Enter 6-digit code" required maxLength={6} className="h-11 font-body text-center text-lg tracking-widest" />
+              </div>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="New password" required minLength={6} className="pl-10 h-11 font-body" />
+              </div>
+              <div className="relative">
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input type="password" value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} placeholder="Confirm new password" required minLength={6} className="pl-10 h-11 font-body" />
+              </div>
+              <Button type="submit" className="w-full h-11 gap-2 bg-primary text-primary-foreground" disabled={loading}>
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                Reset Password
+              </Button>
+              <div className="text-center">
+                <button type="button" className="text-sm text-primary font-body hover:underline" onClick={() => setResetStep("email")}>
+                  Resend code
+                </button>
+              </div>
+            </form>
+          )}
         </motion.div>
       </div>
     );
