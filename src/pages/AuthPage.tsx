@@ -149,6 +149,12 @@ const AuthPage: React.FC = () => {
             <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required minLength={6} className="pl-10 h-11 font-body" />
           </div>
+          {isSignUp && (
+            <div className="relative">
+              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm password" required minLength={6} className="pl-10 h-11 font-body" />
+            </div>
+          )}
 
           {!isSignUp && (
             <div className="text-right">
