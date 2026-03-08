@@ -34,10 +34,7 @@ const LandingPage: React.FC = () => {
           <ThemeToggle />
           {user ? (
             <div className="flex items-center gap-1">
-              <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground h-8 px-2 sm:px-3 gap-1.5 text-xs sm:text-sm" onClick={() => navigate("/profile")}>
-                <User className="h-4 w-4" />
-                <span className="hidden sm:inline">Profile</span>
-              </Button>
+              <UserAvatar size="md" />
               <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground h-8 px-2 sm:px-3 gap-1.5 text-xs sm:text-sm" onClick={() => signOut()}>
                 <LogOut className="h-4 w-4" />
                 <span className="hidden sm:inline">Sign Out</span>

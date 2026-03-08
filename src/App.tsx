@@ -31,6 +31,7 @@ const App = () => (
               <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/gallery" element={<GalleryPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

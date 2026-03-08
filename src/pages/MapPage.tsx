@@ -103,8 +103,9 @@ const MapPage = () => {
           <ThemeToggle />
           {user ? (
             <>
-              <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/profile")}>
-                <User className="h-3.5 w-3.5" />
+              <UserAvatar />
+              <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/gallery")}>
+                <Image className="h-3.5 w-3.5" />
               </Button>
               {isAdmin && (
                 <Button size="sm" variant="ghost" className="h-8 px-2 gap-1 text-[11px] hidden sm:inline-flex" onClick={() => navigate("/admin")}>
