@@ -27,7 +27,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ selected, onSelect }) =
   const categories = Object.keys(CATEGORY_LABELS) as FacilityCategory[];
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-1.5 sm:gap-2">
       {categories.map((cat) => {
         const Icon = CATEGORY_ICONS[cat];
         const isActive = selected === cat;
@@ -36,15 +36,15 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({ selected, onSelect }) =
             key={cat}
             onClick={() => onSelect(isActive ? null : cat)}
             className={`
-              inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium font-body
-              transition-all duration-200
+              inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium font-body
+              transition-all duration-200 whitespace-nowrap
               ${isActive
                 ? "bg-primary text-primary-foreground shadow-card"
                 : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
               }
             `}
           >
-            <Icon className="h-3.5 w-3.5" />
+            <Icon className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             {CATEGORY_LABELS[cat]}
           </button>
         );
