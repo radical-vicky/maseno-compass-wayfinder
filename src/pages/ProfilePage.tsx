@@ -145,11 +145,24 @@ const ProfilePage: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Avatar URL</label>
-              <div className="relative">
-                <Camera className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input value={avatarUrl} onChange={(e) => setAvatarUrl(e.target.value)} placeholder="https://..." className="pl-10 h-10 sm:h-11 font-body text-sm" />
-              </div>
+              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Avatar</label>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleAvatarUpload}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full h-10 sm:h-11 gap-2 text-sm font-body"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+              >
+                {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                {uploading ? "Uploading..." : "Upload Photo"}
+              </Button>
             </div>
             <Button onClick={handleSave} className="w-full h-10 sm:h-11 gap-2 text-sm" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
