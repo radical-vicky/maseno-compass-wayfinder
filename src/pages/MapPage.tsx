@@ -17,6 +17,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
+import UserAvatar from "@/components/UserAvatar";
 
 const MapPage = () => {
   const navigate = useNavigate();
