@@ -46,11 +46,17 @@ const AuthPage: React.FC = () => {
     setLoading(true);
 
     if (isSignUp) {
+      if (password !== confirmPassword) {
+        toast.error("Passwords do not match");
+        setLoading(false);
+        return;
+      }
       const { error } = await signUp(email, password, displayName);
       if (error) {
         toast.error(error.message);
       } else {
-        toast.success("Account created! Check your email for verification.");
+        toast.success("Account created! You can now sign in.");
+        navigate("/map");
       }
     } else {
       const { error } = await signIn(email, password);
