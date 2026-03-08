@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      campus_events: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          event_date: string
+          id: string
+          location: string | null
+          title: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description: string
+          event_date: string
+          id?: string
+          location?: string | null
+          title: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          event_date?: string
+          id?: string
+          location?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
       facilities: {
         Row: {
           category: Database["public"]["Enums"]["facility_category"]

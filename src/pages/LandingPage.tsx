@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import campusHero from "@/assets/campus-hero.jpg";
 import ThemeToggle from "@/components/ThemeToggle";
+import CampusEventsSection from "@/components/CampusEventsSection";
 import { useAuth } from "@/hooks/useAuth";
 
 const LandingPage: React.FC = () => {
@@ -31,9 +32,14 @@ const LandingPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <ThemeToggle />
           {user ? (
-            <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => signOut()}>
-              <LogOut className="h-4 w-4" /> Sign Out
-            </Button>
+            <div className="flex items-center gap-1">
+              <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => navigate("/profile")}>
+                <User className="h-4 w-4" /> Profile
+              </Button>
+              <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => signOut()}>
+                <LogOut className="h-4 w-4" /> Sign Out
+              </Button>
+            </div>
           ) : (
             <Button size="sm" variant="ghost" className="text-primary-foreground/80 hover:text-primary-foreground gap-1.5" onClick={() => navigate("/auth")}>
               <LogIn className="h-4 w-4" /> Sign In
@@ -172,6 +178,9 @@ const LandingPage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Campus Events */}
+      <CampusEventsSection />
 
       {/* CTA Section */}
       <section className="py-20 px-6 bg-background">
