@@ -138,8 +138,8 @@ const MapPage = () => {
               initial={{ x: -300, opacity: 0 }}
               animate={{ x: panelOpen ? 0 : -300, opacity: panelOpen ? 1 : 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 250 }}
-              className="absolute lg:relative z-10 w-[280px] sm:w-[320px] h-full bg-card border-r border-border flex flex-col shrink-0 shadow-elevated lg:shadow-none pointer-events-auto"
-              style={{ display: panelOpen ? "flex" : "none" }}
+              className="absolute lg:relative z-10 w-[280px] sm:w-[320px] h-full bg-card border-r border-border flex flex-col shrink-0 shadow-elevated lg:shadow-none pointer-events-auto lg:!flex lg:!translate-x-0 lg:!opacity-100"
+              style={{ display: panelOpen ? "flex" : undefined }}
             >
               {/* Close button mobile */}
               <div className="flex items-center justify-between p-3 border-b border-border lg:hidden">
