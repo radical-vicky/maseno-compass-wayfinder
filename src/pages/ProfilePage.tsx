@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, User, Camera, Loader2, MapPin, Heart, Save } from "lucide-react";
+import { ArrowLeft, User, Camera, Loader2, MapPin, Heart, Save, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -20,7 +20,9 @@ const ProfilePage: React.FC = () => {
   const [displayName, setDisplayName] = useState("");
   const [avatarUrl, setAvatarUrl] = useState("");
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [loadingProfile, setLoadingProfile] = useState(true);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -57,6 +59,38 @@ const ProfilePage: React.FC = () => {
       toast.success("Profile updated!");
     }
     setSaving(false);
+  };
+
+  const handleAvatarUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select an image file");
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      toast.error("Image must be less than 2MB");
+      return;
+    }
+    setUploading(true);
+    const ext = file.name.split(".").pop();
+    const filePath = `${user.id}/avatar.${ext}`;
+    const { error: uploadError } = await supabase.storage
+      .from("avatars")
+      .upload(filePath, file, { upsert: true });
+    if (uploadError) {
+      toast.error("Upload failed: " + uploadError.message);
+      setUploading(false);
+      return;
+    }
+    const { data: { publicUrl } } = supabase.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+    const url = publicUrl + "?t=" + Date.now();
+    setAvatarUrl(url);
+    await supabase.from("profiles").update({ avatar_url: url }).eq("user_id", user.id);
+    toast.success("Avatar updated!");
+    setUploading(false);
   };
 
   const favoriteFacilities = facilities.filter((f) =>
@@ -111,11 +145,24 @@ const ProfilePage: React.FC = () => {
               </div>
             </div>
             <div>
-              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Avatar URL</label>
-              <div className="relative">
-                <Camera className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input value={avatarUrl} onChange={(e) => setAvatarUrl(e.target.value)} placeholder="https://..." className="pl-10 h-10 sm:h-11 font-body text-sm" />
-              </div>
+              <label className="text-[11px] sm:text-xs font-display font-semibold text-muted-foreground uppercase tracking-wider mb-1 sm:mb-1.5 block">Avatar</label>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={handleAvatarUpload}
+              />
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full h-10 sm:h-11 gap-2 text-sm font-body"
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+              >
+                {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                {uploading ? "Uploading..." : "Upload Photo"}
+              </Button>
             </div>
             <Button onClick={handleSave} className="w-full h-10 sm:h-11 gap-2 text-sm" disabled={saving}>
               {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
