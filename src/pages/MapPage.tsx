@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2, Star, User } from "lucide-react";
+import { Menu, X, MapPin, Navigation2, ArrowLeft, Clock, Phone, Users, ChevronDown, ChevronUp, Heart, LogIn, LogOut, Loader2, Star, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +17,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import AnnouncementBanner from "@/components/AnnouncementBanner";
+import UserAvatar from "@/components/UserAvatar";
 
 const MapPage = () => {
   const navigate = useNavigate();
@@ -102,8 +103,9 @@ const MapPage = () => {
           <ThemeToggle />
           {user ? (
             <>
-              <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/profile")}>
-                <User className="h-3.5 w-3.5" />
+              <UserAvatar />
+              <Button size="sm" variant="ghost" className="h-8 w-8 p-0" onClick={() => navigate("/gallery")}>
+                <Image className="h-3.5 w-3.5" />
               </Button>
               {isAdmin && (
                 <Button size="sm" variant="ghost" className="h-8 px-2 gap-1 text-[11px] hidden sm:inline-flex" onClick={() => navigate("/admin")}>
