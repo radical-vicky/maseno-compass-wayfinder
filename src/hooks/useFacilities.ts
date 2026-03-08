@@ -41,6 +41,7 @@ export function useFacilities() {
         height: Number(f.height),
         operatingHours: f.operating_hours ?? undefined,
         contactInfo: f.contact_info ?? undefined,
+        imageUrl: (f as any).image_url ?? undefined,
         rooms: roomsByFacility[f.id],
       }));
     },

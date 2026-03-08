@@ -241,6 +241,16 @@ const MapPage = () => {
                 exit={{ opacity: 0, y: 20 }}
                 className="absolute bottom-2 sm:bottom-4 left-2 right-2 sm:left-4 sm:right-4 md:left-auto md:right-4 md:w-80 lg:w-96 bg-card border border-border rounded-xl shadow-elevated overflow-hidden max-h-[50vh]"
               >
+                {/* Facility image */}
+                {selectedFacility.imageUrl && (
+                  <div className="aspect-video w-full overflow-hidden">
+                    <img
+                      src={selectedFacility.imageUrl}
+                      alt={selectedFacility.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
                 <div className="p-3 sm:p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex-1 min-w-0">
