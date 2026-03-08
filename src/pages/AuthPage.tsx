@@ -30,17 +30,44 @@ const AuthPage: React.FC = () => {
     if (error) toast.error("Google sign-in failed");
   };
 
-  const handleForgotPassword = async (e: React.FormEvent) => {
+  const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     const { supabase } = await import("@/integrations/supabase/client");
-    const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
+    const { error } = await supabase.auth.resetPasswordForEmail(email);
     if (error) {
       toast.error(error.message);
     } else {
-      toast.success("Check your email for a password reset link.");
+      toast.success("Check your email for a 6-digit code.");
+      setResetStep("code");
+    }
+    setLoading(false);
+  };
+
+  const handleVerifyOtpAndReset = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword !== confirmNewPassword) {
+      toast.error("Passwords do not match");
+      return;
+    }
+    setLoading(true);
+    const { supabase } = await import("@/integrations/supabase/client");
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: otpCode,
+      type: "recovery",
+    });
+    if (error) {
+      toast.error(error.message);
+      setLoading(false);
+      return;
+    }
+    const { error: updateError } = await supabase.auth.updateUser({ password: newPassword });
+    if (updateError) {
+      toast.error(updateError.message);
+    } else {
+      toast.success("Password updated! You are now signed in.");
+      navigate("/map");
     }
     setLoading(false);
   };
