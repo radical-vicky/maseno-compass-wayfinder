@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import campusHero from "@/assets/campus-hero.jpg";
 import ThemeToggle from "@/components/ThemeToggle";
+import CampusEventsSection from "@/components/CampusEventsSection";
 import { useAuth } from "@/hooks/useAuth";
 
 const LandingPage: React.FC = () => {
